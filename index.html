@@ -5,28 +5,70 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Berner Architects | Digital Archive</title>
-  
+  <title>Berner Architects — David Berner, Marblehead, MA | Digital Archive</title>
+
   <meta name="description"
-    content="A digital archive of selected works from residential design firm Berner Architects in Marblehead, Massachusetts."> 
+    content="Digital monograph of David Berner and Berner Architects (Est. 1985, Marblehead, MA): four decades of coastal New England residential architecture, civic studies, and scale models.">
   <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1918" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Berner Architects">
-  <meta property="og:title" content="Berner Architects | Digital Archive">
+  <meta property="og:title" content="Berner Architects — David Berner, Marblehead, MA">
   <meta property="og:description"
-    content="A digital archive of selected works from residential design firm Berner Architects in Marblehead, Massachusetts.">
-
+    content="Digital monograph of selected residential, civic, and studio works from Berner Architects in Marblehead, Massachusetts (Est. 1985).">
   <meta property="og:url" content="https://bernerarchitects.com/">
   <meta property="og:image" content="https://bernerarchitects.com/images/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Berner Architects — residential design, Marblehead MA">
+  <meta property="og:image:alt" content="Berner Architects — Coastal New England architecture archive, Marblehead, MA">
 
   <link rel="canonical" href="https://bernerarchitects.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://bernerarchitects.com/#organization",
+          "name": "Berner Architects",
+          "url": "https://bernerarchitects.com/",
+          "foundingDate": "1985",
+          "founder": {
+            "@id": "https://bernerarchitects.com/#david-berner"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Marblehead",
+            "addressRegion": "MA",
+            "addressCountry": "US"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://bernerarchitects.com/#david-berner",
+          "name": "David Berner",
+          "jobTitle": "Architect",
+          "worksFor": {
+            "@id": "https://bernerarchitects.com/#organization"
+          }
+        },
+        {
+          "@type": "ImageGallery",
+          "@id": "https://bernerarchitects.com/#archive",
+          "name": "Berner Architects — Digital Archive, Vol. I",
+          "url": "https://bernerarchitects.com/",
+          "creator": {
+            "@id": "https://bernerarchitects.com/#david-berner"
+          },
+          "about": "Selected coastal New England residential architecture, historic civic studies, and architectural scale models."
+        }
+      ]
+    }
+  </script>
+
   <style>
     @font-face {
       font-family: "Jost";
@@ -41,27 +83,31 @@
 
       /* Color */
       --bg-color: #F4F1EA;
+      --surface-elevated: #ECE7DC;
       --text-primary: #2A2925;
       --text-secondary: #6F6A61;
       --accent: #8E3A2B;
       --line-color: rgba(42, 41, 37, 0.18);
-      --noise-opacity: 0.04;
+      --backdrop-color: rgba(26, 25, 24, 0.88);
+      --noise-opacity: 0.035;
 
-      /* Geometry */
+      /* Geometry (8px unit grid) */
       --s-1: 8px;
       --s-2: 16px;
+      --s-3: 24px;
       --s-4: 32px;
+      --s-6: 48px;
       --s-8: 64px;
       --s-12: 96px;
       --s-16: 128px;
-      --s-24: 192px;
-      --s-32: 256px;
 
       /* Measures */
       --site-max: 1440px;
-      --sidebar-width: 400px;
-      --project-max: 576px;
-      --thesis-max: 320px;
+      --sidebar-width: 392px;
+      --plate-wide: 704px;
+      --plate-standard: 544px;
+      --plate-inset: 528px;
+      --thesis-max: 312px;
 
       /* Motion */
       --ease-reveal: cubic-bezier(0.25, 1, 0.5, 1);
@@ -70,10 +116,12 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg-color: #1A1918;
+        --surface-elevated: #23211F;
         --text-primary: #EBE9E4;
         --text-secondary: #A09B91;
         --accent: #CE6B58;
         --line-color: rgba(235, 233, 228, 0.18);
+        --backdrop-color: rgba(14, 13, 12, 0.92);
         --noise-opacity: 0.02;
       }
     }
@@ -90,6 +138,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     ::selection {
       background-color: var(--accent);
       color: var(--bg-color);
@@ -102,6 +154,11 @@
       color: var(--text-primary);
       font-family: "Jost", "Avenir Next", "Futura", "Century Gothic", system-ui, sans-serif;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body:has(dialog[open]) {
+      overflow: hidden;
     }
 
     img,
@@ -113,7 +170,17 @@
       max-width: 100%;
     }
 
-    /* Surface */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Paper Surface */
     body::before {
       content: "";
       position: fixed;
@@ -136,11 +203,11 @@
     .gallery {
       display: flex;
       flex-direction: column;
-      padding: var(--s-12) var(--s-4);
+      padding: var(--s-8) var(--s-4);
     }
 
     .hearth {
-      gap: var(--s-8);
+      gap: var(--s-6);
       border-bottom: 1px solid var(--line-color);
     }
 
@@ -155,21 +222,20 @@
       width: 100%;
       height: 1px;
       margin-top: auto;
-      background:
-        linear-gradient(90deg,
+      background: linear-gradient(90deg,
           var(--accent) 0 21%,
           transparent 21% 34%,
           var(--line-color) 34% 100%);
     }
 
     .gallery {
-      gap: var(--s-24);
-      padding-bottom: var(--s-32);
+      gap: clamp(96px, 11vw, 160px);
+      padding-bottom: var(--s-12);
     }
 
     /* Identity */
     .brand-logo {
-      width: clamp(112px, 10vw, 152px);
+      width: clamp(104px, 9vw, 144px);
       height: auto;
       color: var(--accent);
     }
@@ -190,7 +256,7 @@
     /* Thesis */
     .thesis {
       display: grid;
-      gap: var(--s-4);
+      gap: var(--s-3);
       max-width: var(--thesis-max);
     }
 
@@ -198,6 +264,7 @@
     .thesis-volume {
       font-size: 0.75rem;
       text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
     }
 
     .thesis-meta {
@@ -207,27 +274,119 @@
     }
 
     .thesis-copy {
-      font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.1875rem);
+      font-size: clamp(1rem, 0.45vw + 0.95rem, 1.125rem);
       font-weight: 400;
       line-height: 1.65;
     }
 
     .thesis-volume {
       color: var(--text-secondary);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
+    }
+
+    /* Quiet Index */
+    .chapter-index {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-1);
+      padding-top: var(--s-2);
+      list-style: none;
+    }
+
+    .chapter-index a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s var(--ease-reveal);
+    }
+
+    .chapter-index a::before {
+      content: "";
+      width: var(--s-2);
+      height: 1px;
+      background-color: var(--line-color);
+      transition: width 0.4s var(--ease-reveal), background-color 0.3s var(--ease-reveal);
+    }
+
+    .chapter-index a:hover,
+    .chapter-index a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .chapter-index a:hover::before,
+    .chapter-index a:focus-visible::before {
+      width: var(--s-4);
+      background-color: var(--accent);
+    }
+
+    /* Chapters & Datum Lines */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(72px, 9vw, 136px);
+      scroll-margin-top: var(--s-8);
+    }
+
+    .chapter-header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--s-3);
+    }
+
+    .chapter-label {
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .chapter-label span {
+      color: var(--accent);
+      margin-right: var(--s-1);
+    }
+
+    .chapter-rule {
+      height: 1px;
+      background: linear-gradient(90deg,
+          var(--accent) 0 48px,
+          var(--line-color) 48px 100%);
+    }
+
+    .chapter-range {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Projects */
     .project {
       width: 100%;
-      max-width: var(--project-max);
+      max-width: var(--plate-wide);
     }
 
     .project,
     .project-figure {
       display: flex;
       flex-direction: column;
-      gap: var(--s-4);
+      gap: var(--s-3);
+    }
+
+    .plate-trigger {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: zoom-in;
+      text-align: left;
     }
 
     .project img {
@@ -235,9 +394,9 @@
       height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+      background-color: var(--surface-elevated);
       box-shadow: 0 0 0 1px var(--line-color);
-      filter: grayscale(0%) contrast(1.04);
-      transition: filter 0.8s var(--ease-reveal);
+      transition: box-shadow 0.45s var(--ease-reveal), transform 0.6s var(--ease-reveal);
     }
 
     .project-details {
@@ -245,51 +404,182 @@
       gap: var(--s-1);
     }
 
-    .project-title {
+    .project-heading {
       display: flex;
       align-items: center;
       gap: var(--s-2);
-      color: var(--text-primary);
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.3;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
     }
 
-    .project-title::before {
-      content: "";
+    .plate-num {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-rule {
       flex: 0 0 auto;
       width: var(--s-4);
       height: 1px;
       background-color: var(--accent);
-      transition: width 0.6s ease;
+      transition: width 0.55s var(--ease-reveal);
+    }
+
+    .project-title {
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
     }
 
     .project-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 var(--s-1);
-      padding-left: calc(var(--s-4) + var(--s-2));
+      padding-left: calc(var(--s-4) + var(--s-4) + var(--s-2));
       color: var(--text-secondary);
       font-size: 0.75rem;
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      transition: color 0.6s ease;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.45s var(--ease-reveal);
+    }
+
+    /* Closing Architectural Title Block */
+    .colophon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-2) var(--s-4);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--line-color);
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .colophon::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 64px;
+      height: 1px;
+      background-color: var(--accent);
+    }
+
+    /* Native Lightbox Dialog */
+    .lightbox {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line-color);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      max-width: min(92vw, 1120px);
+      max-height: 92svh;
+      width: fit-content;
+      overflow: visible;
+    }
+
+    .lightbox::backdrop {
+      background-color: var(--backdrop-color);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-shell {
+      display: grid;
+      gap: var(--s-3);
+      padding: var(--s-3);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+    }
+
+    .lightbox-counter {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+    }
+
+    .lightbox-btn {
+      border: 1px solid var(--line-color);
+      background: transparent;
+      color: var(--text-primary);
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .lightbox-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(86vw, 1056px);
+      max-height: 70svh;
+      margin-inline: auto;
+      object-fit: contain;
+      box-shadow: 0 0 0 1px var(--line-color);
+    }
+
+    .lightbox-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-1) var(--s-4);
+      padding-top: var(--s-1);
+      border-top: 1px solid var(--line-color);
+    }
+
+    .lightbox-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-specs {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
     /* Interaction */
     @media (hover: hover) and (pointer: fine) {
-      .project img {
-        filter: grayscale(45%) contrast(1.04);
-      }
-
       .project:hover img {
-        filter: grayscale(0%) contrast(1.04);
+        box-shadow: 0 0 0 1px var(--accent);
       }
 
-      .project:hover .project-title::before {
+      .project:hover .plate-rule {
         width: var(--s-8);
       }
 
@@ -298,7 +588,7 @@
       }
     }
 
-    /* Desktop */
+    /* Desktop Architectural Grid */
     @media (min-width: 1080px) {
       .site-wrapper {
         grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -308,27 +598,45 @@
         position: sticky;
         top: 0;
         align-self: start;
-        min-height: 100vh;
+        height: 100svh;
         border-bottom: 0;
         border-right: 1px solid var(--line-color);
-        padding: var(--s-16) var(--s-8);
+        padding: clamp(48px, 7vh, 112px) var(--s-8);
       }
 
       .gallery {
-        padding: var(--s-16) var(--s-12) var(--s-32);
+        padding: clamp(48px, 7vh, 112px) var(--s-12) var(--s-16);
       }
 
-      .project:nth-child(even) {
+      /* Deliberate 3-track Wrightian asymmetry */
+      .plate--wide {
+        max-width: var(--plate-wide);
+        align-self: flex-start;
+      }
+
+      .plate--inset {
+        max-width: var(--plate-inset);
+        align-self: flex-start;
+        margin-left: clamp(48px, 7vw, 112px);
+      }
+
+      .plate--right {
+        max-width: var(--plate-standard);
         align-self: flex-end;
       }
     }
 
     /* Preferences */
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
       .project img,
-      .project-title::before,
-      .project-specs {
+      .plate-rule,
+      .project-specs,
+      .chapter-index a,
+      .chapter-index a::before {
         transition: none;
       }
     }
@@ -342,8 +650,9 @@
         color: CanvasText;
       }
 
-      .project-title::before {
-        background-color: CanvasText;
+      .plate-rule,
+      .chapter-rule {
+        background: CanvasText;
       }
     }
   </style>
@@ -352,198 +661,424 @@
 <body>
   <div class="site-wrapper">
     <header class="hearth">
-        <div class="brand-lockup">
+      <div class="brand-lockup">
+        <svg class="brand-logo" aria-hidden="true" focusable="false" viewBox="-3 -3 766 556" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <line x1="210" y1="0" x2="210" y2="550" />
+            <line x1="550" y1="0" x2="550" y2="550" />
+            <line x1="0" y1="210" x2="760" y2="210" />
+            <line x1="0" y1="275" x2="760" y2="275" />
+            <line x1="0" y1="340" x2="210" y2="340" />
+            <line x1="550" y1="340" x2="760" y2="340" />
+            <line x1="0" y1="0" x2="550" y2="550" />
+            <line x1="210" y1="0" x2="760" y2="550" />
+            <line x1="760" y1="0" x2="210" y2="550" />
+            <line x1="550" y1="0" x2="0" y2="550" />
+            <line x1="210" y1="0" x2="0" y2="210" />
+            <line x1="550" y1="0" x2="760" y2="210" />
+            <line x1="0" y1="340" x2="210" y2="550" />
+            <line x1="760" y1="340" x2="550" y2="550" />
+          </g>
+          <g stroke="currentColor" stroke-width="5">
+            <polyline points="210,550 0,550 0,0 760,0 760,550 550,550" />
+            <circle cx="380" cy="170" r="40" />
+            <circle cx="380" cy="380" r="170" />
+          </g>
+        </svg>
 
-      <svg class="brand-logo" aria-hidden="true" focusable="false" viewBox="-3 -3 766 556" fill="none"
-        xmlns="http://www.w3.org/2000/svg">
-        <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
-          <line x1="210" y1="0" x2="210" y2="550" />
-          <line x1="550" y1="0" x2="550" y2="550" />
-          <line x1="0" y1="210" x2="760" y2="210" />
-          <line x1="0" y1="275" x2="760" y2="275" />
-          <line x1="0" y1="340" x2="210" y2="340" />
-          <line x1="550" y1="340" x2="760" y2="340" />
-          <line x1="0" y1="0" x2="550" y2="550" />
-          <line x1="210" y1="0" x2="760" y2="550" />
-          <line x1="760" y1="0" x2="210" y2="550" />
-          <line x1="550" y1="0" x2="0" y2="550" />
-          <line x1="210" y1="0" x2="0" y2="210" />
-          <line x1="550" y1="0" x2="760" y2="210" />
-          <line x1="0" y1="340" x2="210" y2="550" />
-          <line x1="760" y1="340" x2="550" y2="550" />
-        </g>
-        <g stroke="currentColor" stroke-width="5">
-          <polyline points="210,550 0,550 0,0 760,0 760,550 550,550" />
-          <circle cx="380" cy="170" r="40" />
-          <circle cx="380" cy="380" r="170" />
-        </g>
-      </svg>
+        <h1 class="brand-name">
+          <span>Berner</span>
+          <span>Architects</span>
+        </h1>
+      </div>
 
-      <h1 class="brand-name">
-        <span>Berner</span>
-        <span>Architects</span>
-      </h1>
-</div>
       <div class="thesis">
         <p class="thesis-meta">
           Est. <time datetime="1985">1985</time> — Marblehead, MA
         </p>
 
         <p class="thesis-copy">
-          Designing structures of consequence with architecture rooted in material honesty and historic continuity.
+          Architecture of consequence, rooted in material honesty and historic continuity across coastal New England.
         </p>
 
         <p class="thesis-copy">
-          Every structure we design is a quiet rebellion against the ordinary.
+          Four decades of residential and civic work shaped to belong to its site.
         </p>
 
-        <p class="thesis-volume">Digital Archive / Vol. I</p>
+        <p class="thesis-volume">Digital Monograph / Vol. I</p>
       </div>
+
+      <nav aria-label="Archive sections">
+        <ul class="chapter-index">
+          <li><a href="#built-works">I. Built Works</a></li>
+          <li><a href="#process-studies">II. Process & Studies</a></li>
+          <li><a href="#studio">III. The Studio</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main class="gallery">
-      <article class="project" aria-labelledby="project-mediterranean-villa-title">
-        <figure class="project-figure">
-          <img src="/images/villa.jpg" width="1200" height="900" alt="Mediterranean villa on the coast" fetchpriority="high" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-mediterranean-villa-title">Mediterranean Villa</h2>
-            <p class="project-specs"><span>Terracotta Roof · Stucco Arches</span></p>
-          </figcaption>
-        </figure>
-      </article>
+      <!-- I. Built Works -->
+      <section class="chapter" id="built-works" aria-labelledby="heading-built-works">
+        <div class="chapter-header">
+          <h2 class="chapter-label" id="heading-built-works"><span>I.</span>Built Works</h2>
+          <div class="chapter-rule" aria-hidden="true"></div>
+          <span class="chapter-range">01 — 06</span>
+        </div>
 
-      <article class="project" aria-labelledby="project-grand-estate-title">
-        <figure class="project-figure">
-          <img src="/images/cedar.jpg" width="1200" height="900" alt="Large shingle-style estate" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-grand-estate-title">Cedar Shingles</h2>
-            <p class="project-specs"><span>Widow's Walk · Wrap-around Porch</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--wide" aria-labelledby="project-mediterranean-villa-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 01: Coastal Mediterranean Villa">
+              <img src="/images/villa.jpg" width="1200" height="900"
+                alt="Stucco Mediterranean-style coastal villa with terracotta hipped roofs and a cylindrical corner tower overlooking a rocky shoreline"
+                fetchpriority="high" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">01</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-mediterranean-villa-title">Coastal Mediterranean Villa</h3>
+              </div>
+              <p class="project-specs">Terracotta Roof · Stucco Arches · Coastal Site</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-rock-integration-title">
-        <figure class="project-figure">
-          <img src="/images/cottage.jpg" width="1200" height="900" alt="Modern home integrated with a large natural rock" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-rock-integration-title">Modern Cottage</h2>
-            <p class="project-specs"><span>Modernist Profile · Natural Site Integration</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--right" aria-labelledby="project-grand-estate-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 02: Shingle-Style Estate">
+              <img src="/images/cedar.jpg" width="1200" height="900"
+                alt="Multi-gabled coastal New England shingle-style residence with weathered cedar siding, white trim, widow's walk, and wrap-around porch"
+                decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">02</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-grand-estate-title">Shingle-Style Estate</h3>
+              </div>
+              <p class="project-specs">Cedar Shingles · Widow's Walk · Wrap-Around Porch</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-winter-residence-title">
-        <figure class="project-figure">
-          <img src="/images/winter.jpg" width="1200" height="900" alt="Shingle house in winter" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-winter-residence-title">Residence in Winter</h2>
-            <p class="project-specs"><span>Cedar Shingle · Custom Pergola</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--inset" aria-labelledby="project-rock-integration-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 03: Granite Outcrop Cottage">
+              <img src="/images/cottage.jpg" width="1200" height="900"
+                alt="Angular dark-clad modernist cottage anchored directly behind a large natural granite boulder outcrop"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">03</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-rock-integration-title">Granite Outcrop Cottage</h3>
+              </div>
+              <p class="project-specs">Modernist Profile · Natural Site Integration</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-historic-porch-title">
-        <figure class="project-figure">
-          <img src="/images/landscape.jpg" width="1200" height="900" alt="Historic New England porch" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-historic-porch-title">New England Landscape</h2>
-            <p class="project-specs"><span>Board & Batten · Open Porch</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--right" aria-labelledby="project-winter-residence-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 04: Winter Shingle Residence">
+              <img src="/images/winter.jpg" width="1200" height="900"
+                alt="Weathered cedar-shingle New England residence with custom timber pergola set in winter snow"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">04</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-winter-residence-title">Winter Shingle Residence</h3>
+              </div>
+              <p class="project-specs">Cedar Shingle · Custom Timber Pergola</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-magazine-title">
-        <figure class="project-figure">
-          <img src="/images/magazine.jpg" width="1200" height="900" alt="Photo of house in magazine" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-magazine-title">Cape Cod Style</h2>
-            <p class="project-specs"><span>Stone Foundation · Front Porch</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--inset" aria-labelledby="project-historic-porch-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 05: Board and Batten Porch">
+              <img src="/images/landscape.jpg" width="1200" height="900"
+                alt="Traditional New England residence featuring board-and-batten siding and a deep open front porch overlooking the landscape"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">05</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-historic-porch-title">New England Porch Residence</h3>
+              </div>
+              <p class="project-specs">Board & Batten · Open Porch</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-metal-roof-title">
-        <figure class="project-figure">
-          <img src="/images/framing.jpg" width="1200" height="900" alt="Metal roof construction" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-metal-roof-title">Metal Roof Framing</h2>
-            <p class="project-specs"><span>Standing Seam · Structural In-Progress</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--right" aria-labelledby="project-magazine-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 06: Cape Cod Residence">
+              <img src="/images/magazine.jpg" width="1200" height="900"
+                alt="Published Cape Cod-style residence elevated on a hand-laid fieldstone foundation with a classic timber front porch"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">06</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-magazine-title">Cape Cod Residence</h3>
+              </div>
+              <p class="project-specs">Fieldstone Foundation · Front Porch</p>
+            </figcaption>
+          </figure>
+        </article>
+      </section>
 
-      <article class="project" aria-labelledby="project-mlt-render-title">
-        <figure class="project-figure">
-          <img src="/images/theater.jpg" width="1200" height="900" alt="Watercolor rendering" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-mlt-render-title">Marblehead Little Theatre Study</h2>
-            <p class="project-specs"><span>Watercolor Rendering · Historic Facade</span></p>
-          </figcaption>
-        </figure>
-      </article>
+      <!-- II. Process & Studies -->
+      <section class="chapter" id="process-studies" aria-labelledby="heading-process-studies">
+        <div class="chapter-header">
+          <h2 class="chapter-label" id="heading-process-studies"><span>II.</span>Process & Studies</h2>
+          <div class="chapter-rule" aria-hidden="true"></div>
+          <span class="chapter-range">07 — 11</span>
+        </div>
 
-      <article class="project" aria-labelledby="project-massing-study-title">
-        <figure class="project-figure">
-          <img src="/images/massing.jpg" width="1200" height="900" alt="Architectural foam model" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-massing-study-title">Traditional Massing Study</h2>
-            <p class="project-specs"><span>Paper & Foam Core · Volumetric Study</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--inset" aria-labelledby="project-metal-roof-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 07: Standing Seam Roof Framing">
+              <img src="/images/framing.jpg" width="1200" height="900"
+                alt="Structural roof framing and standing-seam metal roofing assembly documented during active construction"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">07</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-metal-roof-title">Standing Seam Roof Framing</h3>
+              </div>
+              <p class="project-specs">Metal Roof · Structural Construction</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-site-analysis-title">
-        <figure class="project-figure">
-          <img src="/images/interaction.jpg" width="1200" height="900" alt="Top-down massing model" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-site-analysis-title">Site Interaction Analysis</h2>
-            <p class="project-specs"><span>Topographic Study · Roofline Integration</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--wide" aria-labelledby="project-mlt-render-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 08: Marblehead Little Theatre">
+              <img src="/images/theater.jpg" width="1200" height="900"
+                alt="Hand-painted watercolor architectural elevation study of the historic Marblehead Little Theatre facade"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">08</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-mlt-render-title">Marblehead Little Theatre</h3>
+              </div>
+              <p class="project-specs">Watercolor Study · Historic Civic Facade</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-retail-concept-title">
-        <figure class="project-figure">
-          <img src="/images/retail.jpg" width="1200" height="900" alt="Boutique retail model" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-retail-concept-title">Commercial Retail Concept</h2>
-            <p class="project-specs"><span>Gable Forms · Modern Commercial</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--right" aria-labelledby="project-massing-study-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 09: Traditional Massing Study">
+              <img src="/images/massing.jpg" width="1200" height="900"
+                alt="Hand-built paper and foam-core architectural scale model exploring pitched-roof residential massing"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">09</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-massing-study-title">Traditional Massing Study</h3>
+              </div>
+              <p class="project-specs">Paper & Foam Core · Volumetric Model</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-studio-desk-title">
-        <figure class="project-figure">
-          <img src="/images/conference.jpg" width="1200" height="900" alt="Architect at a desk" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-studio-desk-title">Studio Archive</h2>
-            <p class="project-specs"><span>The Design Desk · Circa 1990s</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--inset" aria-labelledby="project-site-analysis-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 10: Site Interaction Analysis">
+              <img src="/images/interaction.jpg" width="1200" height="900"
+                alt="Plan-view architectural massing model illustrating roofline geometry across layered site contours"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">10</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-site-analysis-title">Site Interaction Analysis</h3>
+              </div>
+              <p class="project-specs">Topographic Study · Roofline Integration</p>
+            </figcaption>
+          </figure>
+        </article>
 
-      <article class="project" aria-labelledby="project-the-dog-title">
-        <figure class="project-figure">
-          <img src="/images/bangles.jpg" width="1200" height="900" alt="Black dog in a car" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-the-dog-title">Project Site Assistant</h2>
-            <p class="project-specs"><span>Black Lab · Field Supervision</span></p>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="project plate--right" aria-labelledby="project-retail-concept-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 11: Commercial Retail Concept">
+              <img src="/images/retail.jpg" width="1200" height="900"
+                alt="Architectural scale model of a contemporary gable-roofed boutique retail building"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">11</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-retail-concept-title">Commercial Retail Concept</h3>
+              </div>
+              <p class="project-specs">Gable Forms · Scale Study</p>
+            </figcaption>
+          </figure>
+        </article>
+      </section>
 
-      <article class="project" aria-labelledby="project-david-title">
-        <figure class="project-figure">
-          <img src="/images/david.jpg" width="1200" height="900" alt="David Berner" loading="lazy" decoding="async">
-          <figcaption class="project-details">
-            <h2 class="project-title" id="project-david-title">David Berner</h2>
-            <p class="project-specs"><span>Architect · Captain</span></p>
-          </figcaption>
-        </figure>
-      </article>
+      <!-- III. The Studio -->
+      <section class="chapter" id="studio" aria-labelledby="heading-studio">
+        <div class="chapter-header">
+          <h2 class="chapter-label" id="heading-studio"><span>III.</span>The Studio</h2>
+          <div class="chapter-rule" aria-hidden="true"></div>
+          <span class="chapter-range">12 — 14</span>
+        </div>
+
+        <article class="project plate--wide" aria-labelledby="project-studio-desk-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 12: Studio Archive, Circa 1990s">
+              <img src="/images/conference.jpg" width="1200" height="900"
+                alt="Archival photograph of David Berner reviewing drawings at the studio drafting table, circa 1990s"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">12</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-studio-desk-title">The Design Desk</h3>
+              </div>
+              <p class="project-specs">Studio Archive · Circa 1990s</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="project plate--inset" aria-labelledby="project-the-dog-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 13: Project Site Assistant">
+              <img src="/images/bangles.jpg" width="1200" height="900"
+                alt="Bangles, a black Labrador retriever, looking out from the passenger seat on a site visit"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">13</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-the-dog-title">Project Site Assistant</h3>
+              </div>
+              <p class="project-specs">Black Lab · Field Supervision</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="project plate--right" aria-labelledby="project-david-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 14: David Berner">
+              <img src="/images/david.jpg" width="1200" height="900"
+                alt="Portrait of principal architect David Berner"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">14</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-david-title">David Berner</h3>
+              </div>
+              <p class="project-specs">Architect · Captain</p>
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <footer class="colophon">
+        <span>Berner Architects · Marblehead, Massachusetts</span>
+        <span>Est. 1985 · Digital Monograph Vol. I</span>
+      </footer>
     </main>
   </div>
 
+  <dialog class="lightbox" id="plate-lightbox" aria-label="Full plate viewer">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span class="lightbox-counter" id="lb-counter"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lb-prev" aria-label="Previous plate">Prev</button>
+          <button type="button" class="lightbox-btn" id="lb-next" aria-label="Next plate">Next</button>
+          <button type="button" class="lightbox-btn" id="lb-close" aria-label="Close plate viewer">Close</button>
+        </div>
+      </div>
+      <img class="lightbox-img" id="lb-img" src="" alt="">
+      <div class="lightbox-meta">
+        <span class="lightbox-title" id="lb-title"></span>
+        <span class="lightbox-specs" id="lb-specs"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById("plate-lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCounter = document.getElementById("lb-counter");
+      const lbTitle = document.getElementById("lb-title");
+      const lbSpecs = document.getElementById("lb-specs");
+      const btnPrev = document.getElementById("lb-prev");
+      const btnNext = document.getElementById("lb-next");
+      const btnClose = document.getElementById("lb-close");
+
+      const plates = Array.from(document.querySelectorAll(".project")).map((el) => {
+        const img = el.querySelector("img");
+        return {
+          trigger: el.querySelector(".plate-trigger"),
+          num: el.querySelector(".plate-num").textContent.trim(),
+          title: el.querySelector(".project-title").textContent.trim(),
+          specs: el.querySelector(".project-specs").textContent.trim(),
+          src: img.getAttribute("src"),
+          alt: img.getAttribute("alt")
+        };
+      });
+
+      let current = 0;
+
+      function render(index) {
+        current = (index + plates.length) % plates.length;
+        const p = plates[current];
+        lbImg.src = p.src;
+        lbImg.alt = p.alt;
+        lbCounter.textContent = `Plate ${p.num} / ${String(plates.length).padStart(2, "0")}`;
+        lbTitle.textContent = p.title;
+        lbSpecs.textContent = p.specs;
+      }
+
+      plates.forEach((p, idx) => {
+        p.trigger.addEventListener("click", () => {
+          render(idx);
+          dialog.showModal();
+        });
+      });
+
+      btnPrev.addEventListener("click", () => render(current - 1));
+      btnNext.addEventListener("click", () => render(current + 1));
+      btnClose.addEventListener("click", () => dialog.close());
+
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") render(current - 1);
+        if (e.key === "ArrowRight") render(current + 1);
+      });
+    })();
+  </script>
 </body>
 
 </html>
