@@ -1,12 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Tongkonan">
   <style>
+    .t { fill: #18181b; }
     @media (prefers-color-scheme: dark) {
-      .block { fill: #EBE9E4 }
-      .keystone { fill: #B85A45 }
+      .t { fill: #f4f4f5; }
     }
   </style>
-  <path class="block" fill="#1A1918"
-        d="M2 2H30V30H22V16A6 6 0 0 0 10 16V30H2Z"/>
-  <path class="keystone" fill="#CE6B58"
-        d="M12.75 6H19.25L17.85 10.29A6 6 0 0 0 14.15 10.29Z"/>
+  
+  <path class="t" d="M2 3 Q16 19 30 3 L26 15 Q16 19 6 15 Z" />
+  
+  <rect class="t" x="8" y="15.5" width="2" height="13.5" />
+  <rect class="t" x="22" y="15.5" width="2" height="13.5" />
+  
+  <rect class="t" x="11.5" y="19" width="9" height="4.5" />
+  
+  <rect class="t" x="12.5" y="23.5" width="2" height="5.5" />
+  <rect class="t" x="17.5" y="23.5" width="2" height="5.5" />
+  
+  <rect class="t" x="6" y="28" width="20" height="2" />
 </svg>
