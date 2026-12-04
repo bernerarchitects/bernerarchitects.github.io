@@ -399,6 +399,10 @@
       transition: box-shadow 0.45s var(--ease-reveal), transform 0.6s var(--ease-reveal);
     }
 
+    .crop-left {
+      object-position: 26% center;
+    }
+
     .project-details {
       display: grid;
       gap: var(--s-1);
@@ -940,7 +944,7 @@
         <div class="chapter-header">
           <h2 class="chapter-label" id="heading-studio"><span>III.</span>The Studio</h2>
           <div class="chapter-rule" aria-hidden="true"></div>
-          <span class="chapter-range">12 — 14</span>
+          <span class="chapter-range">12 — 15</span>
         </div>
 
         <article class="project plate--wide" aria-labelledby="project-studio-desk-title">
@@ -961,7 +965,7 @@
           </figure>
         </article>
 
-        <article class="project plate--inset" aria-labelledby="project-the-dog-title">
+        <article class="project plate--right" aria-labelledby="project-the-dog-title">
           <figure class="project-figure">
             <button type="button" class="plate-trigger" aria-label="View Plate 13: Project Site Assistant">
               <img src="/images/bangles.jpg" width="1200" height="900"
@@ -979,16 +983,34 @@
           </figure>
         </article>
 
+        <article class="project plate--inset" aria-labelledby="project-david-1967-title">
+          <figure class="project-figure">
+            <button type="button" class="plate-trigger" aria-label="View Plate 14: Before the Practice, 1967">
+              <img class="crop-left" src="/images/david-1967.jpg" width="1200" height="808"
+                alt="Archival 1967 photograph of young David Berner wearing sunglasses and a striped shirt, sitting barefoot on a red and chrome Yamaha motorcycle"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption class="project-details">
+              <div class="project-heading">
+                <span class="plate-num">14</span>
+                <span class="plate-rule" aria-hidden="true"></span>
+                <h3 class="project-title" id="project-david-1967-title">Before the Practice</h3>
+              </div>
+              <p class="project-specs">Yamaha Twin · Barefoot · 1967</p>
+            </figcaption>
+          </figure>
+        </article>
+
         <article class="project plate--right" aria-labelledby="project-david-title">
           <figure class="project-figure">
-            <button type="button" class="plate-trigger" aria-label="View Plate 14: David Berner">
+            <button type="button" class="plate-trigger" aria-label="View Plate 15: David Berner">
               <img src="/images/david.jpg" width="1200" height="900"
                 alt="Portrait of principal architect David Berner"
                 loading="lazy" decoding="async">
             </button>
             <figcaption class="project-details">
               <div class="project-heading">
-                <span class="plate-num">14</span>
+                <span class="plate-num">15</span>
                 <span class="plate-rule" aria-hidden="true"></span>
                 <h3 class="project-title" id="project-david-title">David Berner</h3>
               </div>
